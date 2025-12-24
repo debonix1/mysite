@@ -3,7 +3,6 @@ from django.conf.urls.static import static
 from django.views.generic.base import RedirectView
 from django.contrib import admin
 from django.conf import settings
-#from django.contrib.sitemaps.views import sitemap
 
 import os.path
 
@@ -14,8 +13,6 @@ from wagtail.documents import urls as wagtaildocs_urls
 
 from search import views as search_views
 
-#from base.sitemaps import StaticViewSitemap
-#from base.feeds import LatestBlogPageFeed, LatestAlbumsFeed, LatestSinglesFeed
 
 app_name = "debonix"
 
@@ -26,7 +23,6 @@ urlpatterns = [
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
     path("search/", search_views.search, name="search"),
-    #path("rss-feed/", LatestBlogPageFeed(), name="rss_feed"),
     path("", include(wagtail_urls)),
     # For anything not caught by a more specific rule above, hand over to
     # Wagtail's serving mechanism

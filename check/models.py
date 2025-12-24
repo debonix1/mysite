@@ -158,9 +158,6 @@ class InfoPage(Page):
             # Add more preview size dictionaries as needed.
         ]
     
-    #ajax_template = 'ajax_fragment.html'
-    #template = 'other_template.html'
-    
     document = models.ForeignKey(
         get_document_model(),
         null=True,
@@ -215,13 +212,6 @@ class InfoPage(Page):
         # Find the closest ancestor which is an event index
         return self.get_ancestors().type(InfoIndexPage).last()
 
-   # edit_handler = TabbedInterface([
-       # ObjectList(content_panels, heading='Content'),
-       # ObjectList(sidebar_content_panels, heading='Sidebar content'),
-        #ObjectList(Page.promote_panels, heading='Promote'),
-        #ObjectList(Page.settings_panels, heading='Settings'), # The default settings are now displayed in the sidebar but need to be in the `TabbedInterface`.
-    #])
-
 class InfoPageRelatedLink(Orderable):
     page = ParentalKey(InfoPage, on_delete=models.CASCADE, related_name='related_links')
     name = models.CharField(max_length=255)
@@ -238,23 +228,3 @@ class InfoPageGalleryImage(Orderable):
     )
     caption = models.CharField(blank=True, max_length=250)
     panels = ["image", "caption"]
-
-
-"""
-def blog_page_changed(blog_page):
-    # Find all the live InfoIndexPages that contain this blog_page
-    batch = PurgeBatch()
-    for blog_index in InfoIndexPage.objects.live():
-        if blog_page in blog_index.get_context(self, request).object_list:
-            batch.add_page(blog_index)
-    # Purge all the blog indexes we found in a single request
-    batch.purge()
-            
-@receiver(page_published, sender=InfoPage)
-def blog_published_handler(instance, **kwargs):
-     blog_page_changed(instance)
-
-@receiver(pre_delete, sender=InfoPage)
-def blog_deleted_handler(instance, **kwargs):
-    blog_page_changed(instance)
-"""
